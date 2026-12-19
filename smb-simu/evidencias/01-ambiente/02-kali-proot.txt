@@ -1,0 +1,24 @@
+$ cat /etc/os-release (Kali userland via proot)
+PRETTY_NAME="Kali GNU/Linux Rolling"
+VERSION_ID="2026.4"
+
+$ id; uname -a (kernel = host, sem boot de VM)
+uid=0(root) gid=0(root) groups=0(root)
+Linux htch-runtime 7.0.0-58-generic #1 SMP PREEMPT_DYNAMIC Thu Dec 17 13:49:52 UTC 2026 x86_64 GNU/Linux
+
+$ medusa -V; smbclient --version
+Medusa v2.3 [http://www.foofus.net] (C) JoMo-Kun / Foofus Networks <jmk@foofus.net>
+Version 4.25.3-Debian-4.25.3+dfsg-1
+
+$ dpkg -l medusa smbclient openbox xterm scrot xvfb
+ii  medusa                         2.3-4                                 amd64        fast, parallel, modular, login brute-forcer for network services
+iU  openbox                        3.6.1-12+b4                           amd64        standards-compliant, fast, light-weight and extensible window manager
+iU  scrot                          2.0.0-1                               amd64        command line screen capture utility
+ii  smbclient                      2:4.25.3+dfsg-1                       amd64        command-line SMB/CIFS clients for Unix
+iU  xterm                          414-1                                 amd64        X terminal emulator
+iU  xvfb                           2:21.1.26-1                           amd64        Virtual Framebuffer 'fake' X server
+
+$ cat /lab/wordlists/usuarios-ficticios.txt (bind do projeto no proot)
+aluno.lab
+suporte.lab
+backup.lab

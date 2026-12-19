@@ -1,0 +1,7 @@
+# Conclusão
+
+O laboratório demonstrou, com evidências reais e reproduzíveis, o ponto central do tema: **autenticação SMB baseada só em senha fraca é quebrável por força bruta online com custo trivial**. Com uma wordlist fictícia de 12 senhas e paralelismo modesto (`-t 2`), o Medusa (módulo `smbnt`), executado de dentro de um userland Kali Linux via proot, encontrou a credencial plantada `aluno.lab / lab123` contra um Samba standalone isolado em `127.0.0.1`; o `smbclient` confirmou acesso real ao share, e os controles negativos (senha errada, guest, usuário inexistente) descartaram falso positivo.
+
+Ao mesmo tempo, as contas cujas senhas estavam fora da wordlist não caíram — força bruta online é derrotada pela combinação de senha longa/única, lockout/rate-limit, desabilitar SMB1/NTLMv1, signing/criptografia, segmentação, least privilege e monitoramento (MITRE ATT&CK T1110), com MFA nos acessos adjacentes onde o SMB clássico não o oferece.
+
+Limitação honesta: Kali em VM e Metasploitable 2 **não** foram executados — o ambiente não tem hipervisor/KVM e proot não boota VM. As substituições (Kali userland via proot + Xvfb; Samba standalone em loopback) preservam o objeto de estudo — autenticação SMB, Medusa, wordlists, validação e mitigação — sem fabricar evidência. Para reprodução clássica em workstation, o desenho de duas VMs em rede interna está descrito em `docs/arquitetura-laboratorio.md`.

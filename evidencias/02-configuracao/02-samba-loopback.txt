@@ -1,0 +1,15 @@
+$ ss -tlnp | grep 445
+LISTEN 0      0          127.0.0.1:445       0.0.0.0:*    users:(("smbd",pid=8484,fd=30))
+
+$ testparm -s (trechos relevantes)
+	bind interfaces only = Yes
+	interfaces = 127.0.0.1
+	ntlm auth = ntlmv1-permitted
+	restrict anonymous = 2
+	security = USER
+	server min protocol = NT1
+	smb ports = 445
+	workgroup = LABSMB
+[labshare]
+	path = /tmp/samba-lab/share
+	valid users = aluno.lab suporte.lab backup.lab

@@ -1,0 +1,5 @@
+$ ss -tlnp | grep 445   # apos encerrar o smbd do laboratorio
+(nenhum processo escutando em 445 - alvo encerrado)
+
+$ pgrep -a smbd
+(smbd nao esta rodando)

@@ -1,0 +1,31 @@
+[global]
+   workgroup = LABSMB
+   server string = Samba Lab Isolado (ficticio)
+   security = user
+   map to guest = Never
+   restrict anonymous = 2
+   interfaces = 127.0.0.1
+   bind interfaces only = yes
+   smb ports = 445
+   disable netbios = yes
+   server min protocol = NT1
+   ntlm auth = yes
+   passdb backend = tdbsam:/tmp/samba-lab/private/passdb.tdb
+   private dir = /tmp/samba-lab/private
+   cache directory = /tmp/samba-lab/cache
+   lock directory = /tmp/samba-lab/lock
+   state directory = /tmp/samba-lab/cache
+   pid directory = /tmp/samba-lab/pid
+   ncalrpc dir = /tmp/samba-lab/ncalrpc
+   log file = /tmp/samba-lab/log/smbd.log
+   max log size = 1024
+   load printers = no
+   printcap name = /dev/null
+   disable spoolss = yes
+[labshare]
+   comment = Compartilhamento ficticio do laboratorio
+   path = /tmp/samba-lab/share
+   browseable = yes
+   read only = yes
+   guest ok = no
+   valid users = aluno.lab suporte.lab backup.lab

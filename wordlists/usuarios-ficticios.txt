@@ -1,3 +1,0 @@
-aluno.lab
-suporte.lab
-backup.lab
